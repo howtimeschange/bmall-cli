@@ -21,6 +21,7 @@ function createProgram(configHome: string): Command {
 }
 
 async function createHarness() {
+  expect(process.env.BMALL_SECRET_STORAGE).toBe('file');
   const configHome = await mkdtemp(join(tmpdir(), 'bmall-customer-api-'));
   const config = new ConfigManager(configHome);
   await config.useProfile('unit');
